@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Próxima Parada • Grande BH</title><link rel="stylesheet" href="style.css"><link rel="icon" href="assets/icon.svg"></head>
+<body><div id="loading"><img src="assets/icon.svg" width="84"><h1>Próxima Parada</h1><span>Preparando as ruas da Grande BH…</span></div>
+<aside><header><img src="assets/icon.svg" width="46"><div><h1>Próxima Parada</h1><small>GRANDE BH &nbsp; / &nbsp; 0.1</small></div><button id="help" title="Guia do jogo">?</button></header>
+<section id="catalog"><div class="row"><h2>Linhas</h2><button class="yellow" id="create">＋ Nova linha</button></div>
+<nav><button data-filter="all" class="selected">Rede</button><button data-filter="mine">Minhas</button><button data-filter="busy">Em operação</button></nav>
+<input type="search" id="query" placeholder="Número, linha, rua ou bairro…"><select id="source"><option value="">Todas as redes</option><option value="BH">BH · Convencional</option><option value="SUP">BH · Suplementar</option><option value="OSM">Outros municípios · OSM</option><option value="SIM">Intermunicipais · Fictícias</option></select>
+<div class="row caption"><span id="count"></span><button id="random">⤨ &nbsp; Sortear</button></div><div id="list"></div>
+<div class="foot"><button id="load">Importar</button><input type="file" accept=".json" id="file" hidden><button id="save">Exportar</button><button id="diary">Meu diário</button></div></section>
+<section id="editor" hidden><div class="row"><h2 id="editTitle">Nova linha</h2><button id="discard">Cancelar</button></div>
+<div class="fields"><input id="number" placeholder="Nº" maxlength="9"><input id="name" placeholder="Nome da linha" maxlength="60"><input type="color" id="color" value="#eb542e" title="Cor da linha"></div>
+<div class="row"><label>Intervalo (min)<input type="number" min="2" max="180" value="12" id="gap"></label><label>Primeira saída<input type="time" value="05:00" id="first"></label></div>
+<div class="tools"><button id="stopTool" class="selected">● Parada</button><button id="viaTool">◇ Passagem</button></div>
+<label class="check"><input type="checkbox" id="free">Traçado livre, sem encaixe nas ruas</label>
+<p id="tip">Clique no mapa para iniciar. Use pontos de passagem para escolher as ruas entre paradas.</p>
+<div class="row"><button id="undo">↶ Desfazer</button><button id="reverse">⇄ Inverter</button><button id="loop">↻ Circular</button></div>
+<div class="caption" id="summary"></div><div id="anchors"></div>
+<div class="foot"><button class="yellow grow" id="finish">Salvar e operar</button></div></section>
+<section id="trip" hidden></section></aside>
+<main><canvas id="city"></canvas><canvas id="labels"></canvas><canvas id="overlay"></canvas>
+<div id="top"><div id="geobox"><input type="search" id="geo" placeholder="⌖  Ir para um lugar…"><div id="results" hidden></div></div>
+<div id="clockbar"><button id="clock" title="Horário e calendário">08:00</button><button id="pause" title="Pausar ou retomar">Ⅱ</button><select id="speed" title="Velocidade da simulação"><option>1×</option><option>2×</option><option selected>5×</option><option>10×</option><option>30×</option><option>60×</option></select></div></div>
+<div id="controls"><button id="north" title="Voltar ao norte"><span>↑</span></button><button id="in" title="Aproximar">＋</button><button id="out" title="Afastar">−</button><button id="left" title="Girar à esquerda">↶</button><button id="right" title="Girar à direita">↷</button><button id="iso" title="Alternar inclinação">2D</button><button id="frame" title="Enquadrar linha">⛶</button></div>
+<div id="notice" hidden></div><div id="detail"></div><div id="credit"><span id="scale"></span> <a target="_blank" rel="noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <button id="about">Fontes</button></div></main>
+<dialog><div class="row"><h2 id="modalTitle"></h2><button id="close">✕</button></div><div id="modal"></div></dialog>
+<script type="module" src="game.js"></script></body></html>

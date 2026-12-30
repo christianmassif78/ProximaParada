@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env*
+*.pbf
+*.zip
+screenshots/
+Proxima-Parada-linhas*.json
